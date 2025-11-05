@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="InventoryPro - Sistema Web de Control de Inventarios con Base de Datos Integrada">
+    <title>InventoryPro | Control de Inventarios en Tiempo Real</title>
+   <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i data-lucide="package" class="logo-icon"></i>
+                    <span class="logo-text">InventoryPro</span>
+                </div>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="#inicio" class="nav-link">Inicio</a>
+                    <a href="#funcionalidades" class="nav-link">Funcionalidades</a>
+                    <a href="#beneficios" class="nav-link">Beneficios</a>
+                    <a href="#contacto" class="nav-link">Contacto</a>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-lucide="menu" id="menuIcon"></i>
+                    <i data-lucide="x" id="closeIcon" style="display: none;"></i>
+                </button>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="#inicio" class="nav-link-mobile">Inicio</a>
+                <a href="#funcionalidades" class="nav-link-mobile">Funcionalidades</a>
+                <a href="#beneficios" class="nav-link-mobile">Beneficios</a>
+                <a href="#contacto" class="nav-link-mobile">Contacto</a>
+            </div>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Control de Inventarios en Tiempo Real</h1>
+                    <p class="hero-description">
+                        Automatiza tu almacén, elimina errores humanos y obtén información precisa al instante. 
+                        La solución profesional para empresas que buscan eficiencia.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-white" onclick="window.location.href='/quienes-somos'">
+                            Quiénes Somos
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                        <button class="btn btn-primary" onclick="window.location.href='/login'">
+                            Acceder al Sistema
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="card-content">
+                        <i data-lucide="package" class="card-icon"></i>
+                        <h3>Sistema Web Integrado</h3>
+                        <p>Base de datos centralizada</p>
+                        <ul class="feature-list">
+                            <li>
+                                <i data-lucide="check-circle"></i>
+                                <span>Dashboard en tiempo real</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle"></i>
+                                <span>Lectores de código de barras</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle"></i>
+                                <span>Reportes personalizables</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle"></i>
+                                <span>Multi-almacén</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">99.5%</div>
+                    <div class="stat-label">Precisión en conteo</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Productos soportados</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">&lt;2 seg</div>
+                    <div class="stat-label">Tiempo de respuesta</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Disponibilidad</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="funcionalidades" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Funcionalidades Principales</h2>
+                <p class="section-description">
+                    Todo lo que necesitas para gestionar tu inventario de manera profesional
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i data-lucide="package" class="feature-icon"></i>
+                    <h3>Gestión Automatizada</h3>
+                    <p>Registro automático de entradas y salidas con códigos de barras. Elimina errores humanos y ahorra tiempo.</p>
+                </div>
+                <div class="feature-card">
+                    <i data-lucide="bar-chart-3" class="feature-icon"></i>
+                    <h3>Reportes en Tiempo Real</h3>
+                    <p>Dashboard con métricas actualizadas al instante. Toma decisiones basadas en datos precisos.</p>
+                </div>
+                <div class="feature-card">
+                    <i data-lucide="shield" class="feature-icon"></i>
+                    <h3>Control Total</h3>
+                    <p>Trazabilidad completa de productos, lotes y caducidades. Reduce pérdidas por inventario desactualizado.</p>
+                </div>
+                <div class="feature-card">
+                    <i data-lucide="trending-up" class="feature-icon"></i>
+                    <h3>Alertas Inteligentes</h3>
+                    <p>Notificaciones automáticas de stock mínimo y productos próximos a caducar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios" class="benefits">
+        <div class="container">
+            <div class="benefits-content">
+                <div class="benefits-text">
+                    <h2 class="section-title">¿Por qué elegir InventoryPro?</h2>
+                    <p class="benefits-intro">
+                        Desarrollado específicamente para empresas medianas de distribución, retail y manufactura. 
+                        Solución completa que se adapta a tus necesidades.
+                    </p>
+                    <ul class="benefits-list">
+                        <li>
+                            <i data-lucide="check-circle"></i>
+                            <span>Elimina errores humanos en el conteo de inventario</span>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle"></i>
+                            <span>Reduce pérdidas económicas por falta de control</span>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle"></i>
+                            <span>Genera reportes personalizables en segundos</span>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle"></i>
+                            <span>Controla múltiples almacenes desde un solo lugar</span>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle"></i>
+                            <span>Acceso desde cualquier dispositivo con navegador</span>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle"></i>
+                            <span>Integración con sistemas contables existentes</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="users-card">
+                    <h3>Usuarios del Sistema</h3>
+                    <div class="users-list">
+                        <div class="user-item">
+                            <i data-lucide="users"></i>
+                            <div>
+                                <div class="user-role">Operadores de Almacén</div>
+                                <div class="user-desc">Registro de movimientos de inventario</div>
+                            </div>
+                        </div>
+                        <div class="user-item">
+                            <i data-lucide="users"></i>
+                            <div>
+                                <div class="user-role">Supervisores</div>
+                                <div class="user-desc">Monitoreo de operaciones y reportes</div>
+                            </div>
+                        </div>
+                        <div class="user-item">
+                            <i data-lucide="users"></i>
+                            <div>
+                                <div class="user-role">Gerentes</div>
+                                <div class="user-desc">Análisis y toma de decisiones estratégicas</div>
+                            </div>
+                        </div>
+                        <div class="user-item">
+                            <i data-lucide="users"></i>
+                            <div>
+                                <div class="user-role">Contadores</div>
+                                <div class="user-desc">Reportes financieros y valuación</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2 class="cta-title">¿Listo para automatizar tu inventario?</h2>
+            <p class="cta-description">
+                Conoce más sobre nuestro equipo o accede directamente al sistema
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button onclick="window.location.href='/quienes-somos'">
+                    Conocer al Equipo
+                </button>
+                <button onclick="window.location.href='/login'">
+                Ir al Sistema
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i data-lucide="package"></i>
+                        <span>InventoryPro</span>
+                    </div>
+                    <p class="footer-description">
+                        Sistema Web de Control de Inventarios con Base de Datos Integrada
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Proyecto Académico</h4>
+                    <p>Universidad Tecnológica de San Juan del Río</p>
+                    <p>Desarrollo de Software Multiplataforma</p>
+                    <p>Grupo: DS01SM-24</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Desarrolladores</h4>
+                    <ul>
+                        <li>Iniestra Miranda Sam Angel</li>
+                        <li>Bautista Zamora Alexis</li>
+                        <li>Covarrubias Zarate Monserrat</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2025 InventoryPro - Proyecto Académico UTSJR
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - InventoryPro</title>
+    <link rel="stylesheet" href="/css/sistema.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">InventoryPro</h1>
+                <p class="logo-subtitle">Control de Inventarios</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="/sistema" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/sistema/productos" class="nav-item">
+                    <i data-lucide="package"></i>
+                    <span>Productos</span>
+                </a>
+                <a href="/sistema/movimientos" class="nav-item">
+                    <i data-lucide="arrow-left-right"></i>
+                    <span>Movimientos</span>
+                </a>
+                <a href="/sistema/reportes" class="nav-item">
+                    <i data-lucide="file-text"></i>
+                    <span>Reportes</span>
+                </a>
+                
+                <% if (usuario && (usuario.rol === 'admin' || usuario.rol === 'gerente')) { %>
+                <a href="/sistema/usuarios" class="nav-item">
+                    <i data-lucide="users"></i>
+                    <span>Usuarios</span>
+                </a>
+                <% } %>
+                
+                <a href="/sistema/configuracion" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Configuración</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/logout" class="nav-item logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Buscar productos, movimientos...">
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button class="icon-btn notification-btn">
+                        <i data-lucide="bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    
+                    <div class="user-menu">
+                        <img src="<%= usuario.avatar || '/images/avatar-default.png' %>" alt="Avatar" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name"><%= usuario.nombre %> <%= usuario.apellido %></span>
+                            <span class="user-role"><%= usuario.rol %></span>
+                        </div>
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <p>Bienvenido, <%= usuario.nombre %>. Aquí está el resumen de tu inventario.</p>
+                </div>
+
+                <!-- Métricas Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card card-blue">
+                        <div class="metric-icon">
+                            <i data-lucide="package"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value"><%= totalProductos || 0 %></h3>
+                            <p class="metric-label">Total Productos</p>
+                        </div>
+                    </div>
+
+                    <div class="metric-card card-green">
+                        <div class="metric-icon">
+                            <i data-lucide="trending-up"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value"><%= entradasMes || 0 %></h3>
+                            <p class="metric-label">Entradas del Mes</p>
+                        </div>
+                    </div>
+
+                    <div class="metric-card card-orange">
+                        <div class="metric-icon">
+                            <i data-lucide="trending-down"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value"><%= salidasMes || 0 %></h3>
+                            <p class="metric-label">Salidas del Mes</p>
+                        </div>
+                    </div>
+
+                    <div class="metric-card card-purple">
+                        <div class="metric-icon">
+                            <i data-lucide="dollar-sign"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value">$<%= valorInventario ? valorInventario.toLocaleString() : '0' %></h3>
+                            <p class="metric-label">Valor Inventario</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alertas de Stock Bajo -->
+                <% if (productosStockBajo && productosStockBajo.length > 0) { %>
+                <div class="section">
+                    <div class="section-header">
+                        <h2>
+                            <i data-lucide="alert-triangle"></i>
+                            Alertas de Stock Bajo
+                        </h2>
+                        <a href="/sistema/productos?filtro=stock-bajo" class="btn-link">Ver todos</a>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Producto</th>
+                                    <th>Stock Actual</th>
+                                    <th>Stock Mínimo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% productosStockBajo.forEach(producto => { %>
+                                <tr>
+                                    <td><strong><%= producto.codigo %></strong></td>
+                                    <td><%= producto.nombre %></td>
+                                    <td>
+                                        <span class="badge badge-danger">
+                                            <%= producto.stock %> <%= producto.unidadMedida %>
+                                        </span>
+                                    </td>
+                                    <td><%= producto.stockMinimo %></td>
+                                    <td>
+                                        <span class="badge badge-warning">Stock Bajo</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn-icon" title="Registrar entrada">
+                                            <i data-lucide="plus-circle"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <% } %>
+
+                <!-- Últimos Movimientos -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>
+                            <i data-lucide="activity"></i>
+                            Últimos Movimientos
+                        </h2>
+                        <a href="/sistema/movimientos" class="btn-link">Ver todos</a>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Tipo</th>
+                                    <th>Producto</th>
+                                    <th>Cantidad</th>
+                                    <th>Usuario</th>
+                                    <th>Motivo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (ultimosMovimientos && ultimosMovimientos.length > 0) { %>
+                                    <% ultimosMovimientos.forEach(mov => { %>
+                                    <tr>
+                                        <td><%= new Date(mov.fechaMovimiento).toLocaleDateString('es-MX') %></td>
+                                        <td>
+                                            <span class="badge <%= mov.tipo === 'Entrada' ? 'badge-success' : 'badge-danger' %>">
+                                                <%= mov.tipo %>
+                                            </span>
+                                        </td>
+                                        <td><%= mov.producto.nombre %></td>
+                                        <td><strong><%= mov.cantidad %></strong></td>
+                                        <td><%= mov.realizadoPor.nombre %> <%= mov.realizadoPor.apellido %></td>
+                                        <td><%= mov.motivo %></td>
+                                    </tr>
+                                    <% }); %>
+                                <% } else { %>
+                                    <tr>
+                                        <td colspan="6" class="text-center">No hay movimientos registrados</td>
+                                    </tr>
+                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // Toggle sidebar en móvil
+        document.getElementById('menuToggle')?.addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | InventoryPro</title>
+    <link rel="stylesheet" href="/css/login.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Lado Izquierdo: Branding -->
+        <div class="login-branding">
+            <div class="branding-content">
+                <div class="logo-grande">
+                    <i data-lucide="package" class="logo-icon-grande"></i>
+                    <h1>InventoryPro</h1>
+                </div>
+                <p class="tagline">Sistema Web de Control de Inventarios</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i data-lucide="check-circle"></i>
+                        <span>Dashboard en tiempo real</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-lucide="check-circle"></i>
+                        <span>Control total de inventario</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-lucide="check-circle"></i>
+                        <span>Reportes personalizables</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-lucide="check-circle"></i>
+                        <span>Alertas inteligentes</span>
+                    </div>
+                </div>
+
+                <div class="branding-footer">
+                    <p>Desarrollado por <strong>Axosoft Mind</strong></p>
+                    <p class="small-text">Universidad Tecnológica de San Juan del Río</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lado Derecho: Formulario -->
+        <div class="login-form-container">
+            <div class="form-wrapper">
+                <div class="form-header">
+                    <h2>Iniciar Sesión</h2>
+                    <p>Ingresa tus credenciales para acceder al sistema</p>
+                </div>
+
+                <!-- Mensajes de error/éxito -->
+                <% if (error) { %>
+                    <div class="alert alert-error">
+                        <i data-lucide="alert-circle"></i>
+                        <span><%= error %></span>
+                    </div>
+                <% } %>
+
+                <% if (mensaje) { %>
+                    <div class="alert alert-success">
+                        <i data-lucide="check-circle"></i>
+                        <span><%= mensaje %></span>
+                    </div>
+                <% } %>
+
+                <!-- Formulario de Login -->
+                <form action="/login" method="POST" class="login-form">
+                    <div class="form-group">
+                        <label for="email">
+                            <i data-lucide="mail"></i>
+                            Correo Electrónico
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="tu@correo.com"
+                            required
+                            autocomplete="email"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i data-lucide="lock"></i>
+                            Contraseña
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="••••••••"
+                                required
+                                autocomplete="current-password"
+                            >
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <i data-lucide="eye" id="eyeIcon"></i>
+                                <i data-lucide="eye-off" id="eyeOffIcon" style="display: none;"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="recordar">
+                            <span>Recordarme</span>
+                        </label>
+                        <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i data-lucide="log-in"></i>
+                        Iniciar Sesión
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <p>¿No tienes cuenta? <a href="/registro">Regístrate aquí</a></p>
+                    <a href="/" class="back-home">
+                        <i data-lucide="arrow-left"></i>
+                        Volver al inicio
+                    </a>
+                </div>
+
+                <!-- Usuarios Demo (solo para desarrollo/presentación) -->
+                <div class="demo-users">
+                    <p class="demo-title">👤 Usuarios Demo:</p>
+                    <div class="demo-grid">
+                        <div class="demo-item">
+                            <strong>Operador:</strong> operador@test.com / 123456
+                        </div>
+                        <div class="demo-item">
+                            <strong>Supervisor:</strong> supervisor@test.com / 123456
+                        </div>
+                        <div class="demo-item">
+                            <strong>Gerente:</strong> gerente@test.com / 123456
+                        </div>
+                        <div class="demo-item">
+                            <strong>Contador:</strong> contador@test.com / 123456
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/login.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
